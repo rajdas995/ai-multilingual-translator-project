@@ -1,0 +1,12 @@
+flask==3.0.3
+flask-sqlalchemy==3.1.1
+flask-limiter==3.7.0
+pymysql==1.1.1
+pyjwt==2.8.0
+bcrypt==4.2.1
+sentencepiece
+argostranslate
+langdetect==1.0.9
+nltk==3.8.1
+python-dotenv==1.0.1
+pytest==8.2.0

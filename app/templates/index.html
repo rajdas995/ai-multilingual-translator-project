@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Language Translator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background: #f0f2f5; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand fw-bold"><i class="bi bi-translate me-2"></i>AI Translator</span>
+    <div class="d-flex align-items-center gap-2" id="nav-buttons">
+        <span class="text-secondary small" id="user-info"></span>
+        <button class="btn btn-outline-light btn-sm d-none" onclick="showPage('translate')" id="btn-translate">
+            <i class="bi bi-translate"></i> Translate
+        </button>
+        <button class="btn btn-outline-light btn-sm d-none" onclick="showPage('history')" id="btn-history">
+            <i class="bi bi-clock-history"></i> History
+        </button>
+        <button class="btn btn-outline-light btn-sm" onclick="showPage('login')" id="btn-login">Login</button>
+        <button class="btn btn-outline-light btn-sm" onclick="showPage('register')" id="btn-register">Register</button>
+        <button class="btn btn-outline-danger btn-sm d-none" onclick="logout()" id="btn-logout">Logout</button>
+    </div>
+</nav>
+
+<div class="container mt-4" style="max-width: 720px;">
+
+    <!-- Register -->
+    <div class="page" id="page-register">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="mb-4"><i class="bi bi-person-plus me-2"></i>Create Account</h4>
+                <div id="register-msg"></div>
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="reg-name" placeholder="Full Name">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="reg-email" placeholder="example@email.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="reg-password" placeholder="At least 6 characters">
+                </div>
+                <button class="btn btn-dark w-100" onclick="register()">Register</button>
+                <p class="text-center mt-3 small">Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login -->
+    <div class="page active" id="page-login">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="mb-4"><i class="bi bi-box-arrow-in-right me-2"></i>Login</h4>
+                <div id="login-msg"></div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="login-email" placeholder="example@email.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="login-password" placeholder="Your password">
+                </div>
+                <button class="btn btn-dark w-100" onclick="login()">Login</button>
+                <p class="text-center mt-3 small">Don't have an account? <a href="#" onclick="showPage('register')">Register</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Translate -->
+    <div class="page" id="page-translate">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="mb-4"><i class="bi bi-translate me-2"></i>Translate Text</h4>
+                <div id="translate-msg"></div>
+                <div class="mb-3">
+                    <label class="form-label">Text to Translate</label>
+                    <textarea class="form-control" id="source-text" rows="4" placeholder="Enter text here..."></textarea>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label class="form-label">Source Language</label>
+                        <select class="form-select" id="source-lang"></select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">Target Language</label>
+                        <select class="form-select" id="target-lang"></select>
+                    </div>
+                </div>
+                <button class="btn btn-dark w-100" onclick="translateText()">
+                    <i class="bi bi-arrow-left-right me-2"></i>Translate
+                </button>
+                <div id="translate-result" class="mt-3" style="display:none;">
+                    <label class="form-label fw-bold">Translation:</label>
+                    <div class="result-box" id="result-text"></div>
+                    <div class="text-muted small mt-2" id="result-meta"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History -->
+    <div class="page" id="page-history">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0"><i class="bi bi-clock-history me-2"></i>Translation History</h4>
+            <button class="btn btn-outline-dark btn-sm" onclick="loadHistory()">
+                <i class="bi bi-arrow-clockwise"></i> Refresh
+            </button>
+        </div>
+        <div id="history-msg"></div>
+        <div id="history-list"></div>
+    </div>
+
+</div>
+
+<footer class="bg-dark text-secondary text-center small py-3 mt-5 fixed-bottom">
+    <i class="bi bi-translate me-1"></i> AI Translator &mdash; Project &copy; 2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
